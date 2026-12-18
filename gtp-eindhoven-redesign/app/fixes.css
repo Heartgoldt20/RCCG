@@ -90,3 +90,7 @@ main section,.cards article,.gallery figure{opacity:1!important;transform:none!i
 /* Text-only navigation controls. */
 .mobileMenu{font-size:10px!important;font-weight:800;letter-spacing:.12em;text-transform:uppercase}.lightboxClose{top:24px!important;right:28px!important;font:700 9px/1 var(--sans)!important;letter-spacing:.12em;text-transform:uppercase;border-bottom:1px solid rgba(255,255,255,.6)!important;padding:0 0 7px!important}.lightboxNav{width:auto!important;height:auto!important;border:0!important;border-bottom:1px solid rgba(255,255,255,.55)!important;border-radius:0!important;padding:0 0 7px!important;font:700 9px/1 var(--sans)!important;letter-spacing:.11em;text-transform:uppercase}.lightboxNav:hover,.lightboxNav:focus-visible{background:transparent!important;color:#e1c77e!important}
 @media(max-width:560px){.lightboxPrev{left:24px!important}.lightboxNext{right:24px!important}.lightboxClose{right:18px!important}}
+/* Seasonal programme cards on the Events page. */
+.seasonGrid{grid-template-columns:repeat(4,minmax(0,1fr))}.seasonGrid>article{min-height:430px}.seasonGrid .upcomingDate strong{white-space:nowrap}
+@media(max-width:1100px){.seasonGrid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:560px){.seasonGrid{grid-template-columns:1fr}.seasonGrid>article{min-height:0}}
