@@ -1,3 +1,4 @@
+import{upcomingSeasonal}from"../programme";
 import FlyerButton from"./FlyerButton";
 import{pageMetadata}from"../seo";
 export const metadata=pageMetadata({path:"/events",title:"Events & services",description:"Sunday service at 11:00 in Wijkcentrum de Mortel, weekly prayer, Bible study and house fellowships in Helmond and Best, and special programmes at GTP Eindhoven."});
@@ -13,19 +14,6 @@ const gatherings=[
  {day:"FRI",time:"20:00",title:"House Fellowship Best",place:"Best · 20:00–21:00",text:"Weekly fellowship for the Best community.",action:"Ask for the address",href:"/contact"},
  {day:"1ST & 3RD",time:"FRI",title:"Youth Bible Study",place:"Every 1st and 3rd Friday of the month",text:"Young people discovering God’s Word, purpose and friendship together.",action:"Ask for details",href:"/contact"}
 ];
-
-// Christmas & New Year programme (from the church flyers, December 2026).
-// An event disappears from the page after its `ends` date. Leave `time` empty
-// when no time has been announced.
-type Seasonal={date:string,month:string,time:string,ends:string,title:string,place:string,text:string,flyer?:string};
-const seasonal:Seasonal[]=[
- {date:"20",month:"Sun · Dec",time:"11:00–13:30",ends:"2026-12-20",title:"Christmas Love Feast",place:"Savoiepad 14 · Eindhoven",text:"Celebrate Christmas with fellowship, food, gift-giving and togetherness. Bring a gift for the gift exchange.",flyer:"/christmas-love-feast-2026.jpeg"},
- {date:"27",month:"Sun · Dec",time:"",ends:"2026-12-27",title:"End-of-Year General Meeting",place:"Glory Tabernacle Parish",text:"The church family comes together for the end-of-year general meeting."},
- {date:"31",month:"Thu · Dec",time:"",ends:"2027-01-01",title:"Crossover Service",place:"Glory Tabernacle Parish",text:"Cross over into the new year in praise, thanksgiving and prayer with your church family."},
- {date:"3–31",month:"Sundays · Jan 2027",time:"",ends:"2027-01-31",title:"Jericho Praise",place:"Savoiepad 14 · Eindhoven",text:"Five Sundays of praise and worship. When praise goes up, walls come down! (Joshua 6:20)",flyer:"/jericho-praise-2027.jpeg"}
-];
-
-function upcomingSeasonal(){const today=new Date().toLocaleDateString("sv-SE",{timeZone:"Europe/Amsterdam"});return seasonal.filter(item=>item.ends>=today)}
 
 export default function Events(){const upcoming=upcomingSeasonal();return <Shell><PageHero visual="events" kicker="Gather with us" title="What’s happening at GTP?" text="Weekly worship, prayer, Bible study and special programmes for the whole family."/>
  <section className="eventIntro pad"><div><p className="eyebrow">Come as you are</p><h2>There is always room for you.</h2></div><p>Whether it is your first Sunday or you are looking for a smaller community during the week, every gathering is an opportunity to encounter God and build lasting friendships.</p></section>
