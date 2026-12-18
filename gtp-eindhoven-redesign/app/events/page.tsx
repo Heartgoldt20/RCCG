@@ -6,6 +6,7 @@ const gatherings=[
  {day:"SUN",time:"11:00",title:"Sunday Celebration",place:"Wijkcentrum de Mortel · Eindhoven",text:"Sunday School, joyful worship, testimonies, prayer and the Word for every generation.",action:"Get directions",href:map},
  {day:"DAILY",time:"05:30",title:"Morning Prayers",place:"Online · WhatsApp · 05:30–06:00",text:"Start every day in prayer together with the church family.",action:"Ask to join",href:"/contact"},
  {day:"MON",time:"21:00",title:"Men’s Prayer",place:"Online · WhatsApp · 21:00–21:15",text:"A short weekly time of prayer for the men of the church.",action:"Ask to join",href:"/contact"},
+ {day:"TUE",time:"21:00",title:"Women’s Prayer",place:"Online · WhatsApp · 21:00–21:30",text:"United in faith, strengthened by prayer: a weekly time of prayer and encouragement for women.",action:"Ask to join",href:"/contact"},
  {day:"WED",time:"19:00",title:"Bible Study",place:"Online · Zoom · 19:00–20:00",text:"Grow in the Word together through weekly Bible study.",action:"Request the link",href:"/contact"},
  {day:"FRI",time:"18:00",title:"House Fellowship Helmond",place:"Helmond · 18:00–19:00",text:"Connect with believers closer to home for prayer, the Word and fellowship.",action:"Ask for the address",href:"/contact"},
  {day:"FRI",time:"20:00",title:"House Fellowship Best",place:"Best · 20:00–21:00",text:"Weekly fellowship for the Best community.",action:"Ask for the address",href:"/contact"},
