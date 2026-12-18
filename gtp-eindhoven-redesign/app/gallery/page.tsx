@@ -1,3 +1,5 @@
+import{pageMetadata}from"../seo";
+export const metadata=pageMetadata({path:"/gallery",title:"Gallery",description:"Photos of worship, baptisms, child dedications, youth, choir and community life at Glory Tabernacle Parish Eindhoven."});
 import{InnerCta,PageHero,Shell}from"../components/SiteChrome";
 import GalleryArchive from"./GalleryManager";
 

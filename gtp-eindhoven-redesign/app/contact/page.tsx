@@ -1,3 +1,5 @@
+import{pageMetadata}from"../seo";
+export const metadata=pageMetadata({path:"/contact",title:"Contact & directions",description:"Visit us on Sunday at 11:00 at Savoiepad 14, 5627 DX Eindhoven, or reach GTP Eindhoven by phone or email. First-visit information included."});
 import Link from "next/link";
 import {PageHero,Shell,map} from "../components/SiteChrome";
 

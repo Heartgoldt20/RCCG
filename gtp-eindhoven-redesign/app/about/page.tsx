@@ -1,3 +1,5 @@
+import{pageMetadata}from"../seo";
+export const metadata=pageMetadata({path:"/about",title:"About us",description:"Meet Glory Tabernacle Parish, a multicultural RCCG church in Eindhoven led by Pastors Dennis and Titilayo Shakka. Our story, mission and values."});
 import { InnerCta, PageHero, Shell } from "../components/SiteChrome";
 
 export default function About() {
