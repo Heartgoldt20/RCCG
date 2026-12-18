@@ -27,6 +27,6 @@ npm run build
 - `worker/`: Cloudflare Worker, including the photo gallery API
 - `.openai/hosting.json`: sanitized local binding configuration, without the original private Site identifier
 
-The gallery upload feature requires a Cloudflare R2 bucket bound as `BUCKET`. GitHub Pages alone cannot run that server-side upload feature.
+The Cloudflare Worker can serve previously uploaded gallery photos from an R2 bucket bound as `BUCKET` (read-only; public uploads were removed).
 
 The previous church website remains at the root of this repository; this redesigned application is contained in the `gtp-eindhoven-redesign` folder.

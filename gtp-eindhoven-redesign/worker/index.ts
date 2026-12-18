@@ -16,11 +16,6 @@ interface Env {
 }
 
 const GALLERY_PREFIX = "gallery-uploads/";
-const GALLERY_TYPES = new Set(["image/jpeg", "image/png", "image/webp", "image/gif"]);
-
-function safeGalleryName(name: string): string {
-  return name.normalize("NFKD").replace(/[^a-zA-Z0-9._-]+/g, "-").replace(/-+/g, "-").replace(/^-|-$/g, "").slice(0, 100) || "photo";
-}
 
 async function galleryApi(request: Request, env: Env): Promise<Response> {
   const url = new URL(request.url);
@@ -44,16 +39,6 @@ async function galleryApi(request: Request, env: Env): Promise<Response> {
       url: `/api/gallery/file?key=${encodeURIComponent(item.key)}`,
     }));
     return Response.json({ images }, { headers: { "Cache-Control": "no-store" } });
-  }
-  if (url.pathname === "/api/gallery" && request.method === "POST") {
-    const form = await request.formData();
-    const value = form.get("photo");
-    if (!(value instanceof File)) return Response.json({ error: "Choose a photo first." }, { status: 400 });
-    if (!GALLERY_TYPES.has(value.type)) return Response.json({ error: "Please use a JPG, PNG, WebP or GIF image." }, { status: 415 });
-    if (value.size > 12 * 1024 * 1024) return Response.json({ error: "This photo is larger than 12 MB." }, { status: 413 });
-    const key = `${GALLERY_PREFIX}${Date.now()}-${crypto.randomUUID()}-${safeGalleryName(value.name)}`;
-    await env.BUCKET.put(key, value.stream(), { httpMetadata: { contentType: value.type }, customMetadata: { name: value.name.slice(0, 140) } });
-    return Response.json({ ok: true, key }, { status: 201 });
   }
   return Response.json({ error: "Method not allowed." }, { status: 405 });
 }
