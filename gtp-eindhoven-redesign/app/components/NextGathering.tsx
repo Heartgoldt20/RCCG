@@ -8,7 +8,7 @@ const ADDRESS = "Wijkcentrum de Mortel, Savoiepad 14, 5627 DX Eindhoven";
 type Gathering = { title: string; place: string; start: Date; end?: Date; location?: string };
 
 /** How long an event without an announced end stays in the countdown (as "Happening now"). */
-const OPEN_END_MS = 3 * 3600000;
+const OPEN_END_MS = 6 * 3600000;
 
 /** Converts a wall-clock time in Amsterdam ("2026-12-20T11:00") to a real instant. */
 function amsterdam(local: string): Date {
