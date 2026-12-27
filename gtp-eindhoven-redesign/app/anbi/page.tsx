@@ -1,3 +1,28 @@
-import{pageMetadata}from"../seo";
-export const metadata=pageMetadata({path:"/anbi",title:"ANBI information",description:"ANBI and public-benefit information for Glory Tabernacle Parish Eindhoven: identity, purpose, governance, policy plan and financial accountability."});
-import{PageHero,Shell}from"../components/SiteChrome";export default function Anbi(){return <Shell><PageHero visual="anbi" kicker="Transparency" title="ANBI information." text="Governance and public-benefit information for Glory Tabernacle Parish."/><section className="contentGrid pad"><div><p className="eyebrow">Public information</p><h2>Faithful and transparent stewardship.</h2></div><div><p className="lead">As a church community, we believe that trust includes being open about governance, purpose and the use of resources.</p><p>This page provides the public framework for GTP&apos;s ANBI information. Official identifiers and approved documents will be published here when supplied by the church administration.</p><a className="btn dark" href="mailto:gtpeindhoven@rccgeurope.org?subject=ANBI%20information">Request ANBI information</a></div></section><section className="anbiGrid pad"><AnbiItem title="Identity & contact" text="Official name, RSIN/fiscal number, postal address and contact information."/><AnbiItem title="Purpose & activities" text="The church’s objectives, ministry activities and contribution to the public benefit."/><AnbiItem title="Governance" text="Board composition, decision-making structure and current remuneration policy."/><AnbiItem title="Policy plan" text="The approved multi-year policy plan and the way the church pursues its objectives."/><AnbiItem title="Financial accountability" text="Annual income, expenditure, assets and an explanation of how funds are used."/><AnbiItem title="Annual report" text="A concise report of activities, developments and results from the reporting year."/></section><section className="anbiNotice"><p><strong>Document status</strong> — The definitive ANBI identifiers and approved publications still need to be supplied by the church administration. No unverified information has been published.</p></section></Shell>}function AnbiItem({title,text}:{title:string,text:string}){return <article><h3>{title}</h3><p>{text}</p><span>To be published</span></article>}
+import { pageMetadata } from "../seo";
+import { PageHero, Shell } from "../components/SiteChrome";
+
+export const metadata = pageMetadata({ path: "/anbi", title: "ANBI information", description: "ANBI and public-benefit information for Glory Tabernacle Parish Eindhoven: identity, purpose, governance, policy plan and financial accountability." });
+
+const documents = [
+  { title: "Identity & contact", text: "Official name, RSIN/fiscal number, postal address and contact information." },
+  { title: "Purpose & activities", text: "The church’s objectives, ministry activities and contribution to the public benefit." },
+  { title: "Governance", text: "Board composition, decision-making structure and current remuneration policy." },
+  { title: "Policy plan", text: "The approved multi-year policy plan and the way the church pursues its objectives." },
+  { title: "Financial accountability", text: "Annual income, expenditure, assets and an explanation of how funds are used." },
+  { title: "Annual report", text: "A concise report of activities, developments and results from the reporting year." },
+];
+
+export default function Anbi() {
+  return <Shell>
+    <PageHero tone="sky" title="ANBI information" text="Governance and public-benefit information for Glory Tabernacle Parish." />
+    <section className="section wrap split">
+      <div className="prose">
+        <h2>Faithful and transparent stewardship.</h2>
+        <p>As a church community, we believe that trust includes being open about governance, purpose and the use of resources.</p>
+        <p>This page provides the public framework for GTP’s ANBI information. The definitive ANBI identifiers and approved publications still need to be supplied by the church administration, and will be published here. No unverified information has been published.</p>
+        <a className="btn btnNavy" href="mailto:gtpeindhoven@rccgeurope.org?subject=ANBI%20information">Request ANBI information</a>
+      </div>
+      <dl className="facts">{documents.map(item => <div key={item.title}><dt>{item.title}<small>To be published</small></dt><dd>{item.text}</dd></div>)}</dl>
+    </section>
+  </Shell>;
+}

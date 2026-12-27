@@ -12,3 +12,15 @@ export const seasonal:Seasonal[]=[
 
 export function upcomingSeasonal(){const today=new Date().toLocaleDateString("sv-SE",{timeZone:"Europe/Amsterdam"});return seasonal.filter(item=>item.ends>=today)}
 
+// The weekly rhythm, shown as the woven week on the homepage and in full on /events.
+export type Gathering={day:string,time:string,title:string,place:string,text:string,action:string};
+export const daily:Gathering={day:"Every day",time:"05:30–06:00",title:"Morning Prayers",place:"WhatsApp",text:"Start every day in prayer together with the church family.",action:"Ask to join"};
+export const weekly:Gathering[]=[
+ {day:"Monday",time:"21:00–21:15",title:"Men’s Prayer",place:"WhatsApp",text:"A short weekly time of prayer for the men of the church.",action:"Ask to join"},
+ {day:"Tuesday",time:"21:00–21:30",title:"Women’s Prayer",place:"WhatsApp",text:"United in faith, strengthened by prayer: a weekly time of prayer and encouragement for women.",action:"Ask to join"},
+ {day:"Wednesday",time:"19:00–20:00",title:"Bible Study",place:"Zoom",text:"Grow in the Word together through weekly Bible study, wherever you are.",action:"Request the link"},
+ {day:"Friday",time:"18:00–19:00",title:"House Fellowship Helmond",place:"",text:"Connect with believers closer to home for prayer, the Word and fellowship.",action:"Ask for the address"},
+ {day:"Friday",time:"20:00–21:00",title:"House Fellowship Best",place:"",text:"Weekly fellowship for the Best community.",action:"Ask for the address"},
+ {day:"Friday",time:"1st and 3rd of the month",title:"Youth Bible Study",place:"",text:"Young people discovering God’s Word, purpose and friendship together.",action:"Ask for details"},
+ {day:"Sunday",time:"11:00",title:"Sunday Celebration",place:"Wijkcentrum de Mortel, Eindhoven",text:"Sunday School, joyful worship, testimonies, prayer and the Word for every generation.",action:"Get directions"}
+];

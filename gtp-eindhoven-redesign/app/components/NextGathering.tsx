@@ -19,7 +19,7 @@ function nextSundayService(now: Date): Gathering {
   for (let i = 0; i < 8; i++) {
     const day = new Date(now.getTime() + i * 86400000).toLocaleDateString("sv-SE", { timeZone: "Europe/Amsterdam" });
     const start = amsterdam(`${day}T11:00`);
-    if (new Date(`${day}T12:00:00Z`).getUTCDay() === 0 && start > now) return { title: "Sunday Celebration", place: "Wijkcentrum de Mortel · Eindhoven", start, end: amsterdam(`${day}T13:00`) };
+    if (new Date(`${day}T12:00:00Z`).getUTCDay() === 0 && start > now) return { title: "Sunday Celebration", place: "Wijkcentrum de Mortel, Eindhoven", start, end: amsterdam(`${day}T13:00`) };
   }
   throw new Error("No Sunday found");
 }
@@ -27,7 +27,7 @@ function nextSundayService(now: Date): Gathering {
 function nextGathering(now: Date): Gathering {
   const special = seasonal
     .filter(item => item.start && item.end)
-    .map(item => ({ title: item.title, place: item.place, start: amsterdam(item.start!), end: amsterdam(item.end!) }))
+    .map(item => ({ title: item.title, place: item.place.replace(" · ", ", "), start: amsterdam(item.start!), end: amsterdam(item.end!) }))
     .filter(item => item.end > now);
   // Special events first so they win a tie with the regular Sunday service.
   return [...special, nextSundayService(now)].sort((a, b) => a.start.getTime() - b.start.getTime())[0];
@@ -71,13 +71,12 @@ export default function NextGathering() {
 
   return <section className="nextGathering" aria-label="Next gathering">
     <div className="nextCopy">
-      <p className="eyebrow pale">{live ? "Happening now" : "Next gathering"}</p>
-      <h2>{g.title}</h2>
-      <p>{when} · {g.place}</p>
+      <h2>{live ? "Happening now" : "Next gathering"}: {g.title}</h2>
+      <p>{when}, {g.place}</p>
     </div>
     {!live && <div className="nextCountdown" role="timer" aria-live="off">
       {parts.map(([value, label]) => <div key={label}><strong>{String(value).padStart(2, "0")}</strong><small>{label}</small></div>)}
     </div>}
-    <button type="button" className="btn gold" onClick={() => ics(g)}>Add to calendar</button>
+    <button type="button" className="btn btnGold" onClick={() => ics(g)}>Add to calendar</button>
   </section>;
 }

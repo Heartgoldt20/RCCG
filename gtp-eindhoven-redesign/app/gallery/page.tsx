@@ -24,4 +24,10 @@ const moments=[
 {title:"A new beginning",copy:"Faith made visible through baptism.",src:"/archive-baptism2.webp",pos:"50% 32%",category:"Baptism"}
 ];
 
-export default function Gallery(){return <Shell><PageHero visual="gallery" kicker="Life together" title="Moments from our church family." text="Worship, fellowship, learning and celebration at Glory Tabernacle Parish."/><section className="galleryIntro pad"><p className="eyebrow">More than a gathering</p><h2>Church is family.</h2><p>Browse every moment, filter by ministry or search the collection. Select any photo to open it full-screen and move through the complete gallery.</p></section><GalleryArchive moments={moments}/><InnerCta/></Shell>}
+export default function Gallery() {
+  return <Shell>
+    <PageHero tone="green" photo="/archive-baptism3.webp" position="50% 60%" title="Moments from our church family." text="Worship, fellowship, learning and celebration at Glory Tabernacle Parish." />
+    <GalleryArchive moments={moments} />
+    <InnerCta />
+  </Shell>;
+}
