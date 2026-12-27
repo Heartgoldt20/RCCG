@@ -6,7 +6,7 @@ export const metadata = pageMetadata({ path: "/prayer-request", title: "Prayer r
 
 export default function Prayer() {
   return <Shell>
-    <PageHero tone="sky" title="How can we pray for you?" text="Whatever you are facing, you do not have to carry it alone. Our prayer team would be honoured to stand with you in faith." />
+    <PageHero photo="/gallery-word.webp" position="50% 22%" title="How can we pray for you?" text="Whatever you are facing, you do not have to carry it alone. Our prayer team would be honoured to stand with you in faith." />
     <section className="section wrap split prayer">
       <div className="prose">
         <h2>Come with faith. Come as you are.</h2>

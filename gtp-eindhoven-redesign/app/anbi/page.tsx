@@ -14,7 +14,7 @@ const documents = [
 
 export default function Anbi() {
   return <Shell>
-    <PageHero tone="sky" title="ANBI information" text="Governance and public-benefit information for Glory Tabernacle Parish." />
+    <PageHero photo="/archive-dedication.webp" position="50% 40%" title="ANBI information" text="Governance and public-benefit information for Glory Tabernacle Parish." />
     <section className="section wrap split">
       <div className="prose">
         <h2>Faithful and transparent stewardship.</h2>

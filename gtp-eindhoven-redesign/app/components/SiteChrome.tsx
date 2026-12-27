@@ -1,18 +1,32 @@
 "use client";
 
 import Link from "next/link";
+import { map } from "../links";
 import { usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
+import { upcomingSeasonal, type Seasonal } from "../programme";
+import Icon from "./Icon";
 
-export const map = "https://maps.google.com/?q=Savoiepad+14+Eindhoven";
 
-const nav = [["/about", "About"], ["/events", "Events"], ["/gallery", "Gallery"], ["/contact", "Contact"]];
+const liveUrl = "https://www.youtube.com/@GloryTabernacleParish/live";
+const nav = [["/", "Home"], ["/about", "About"], ["/events", "Events"], ["/gallery", "Gallery"], ["/contact", "Contact"]];
 
 function Brand() {
   return <Link className="brand" href="/" aria-label="Glory Tabernacle Parish home">
     <img src="/gtp-logo.webp" alt="" width={56} height={56} />
     <span><strong>Glory Tabernacle</strong><small>Parish Eindhoven</small></span>
   </Link>;
+}
+
+/** The red bar on top: the first special event that has a known time, otherwise the Sunday service. */
+function Announcement() {
+  const [event, setEvent] = useState<Seasonal | undefined>();
+  // Chosen in the browser, because the pages themselves are built ahead of time.
+  useEffect(() => { setEvent(upcomingSeasonal().find(item => item.start)); }, []);
+  return <p className="announcement">
+    <span>{event ? `${event.title}, ${event.month.split(" · ")[0]} ${event.date} ${event.month.split(" · ")[1]} at ${event.time}` : "Join us every Sunday at 11:00 AM"}</span>
+    <Link href={event ? "/events" : "/contact"}>{event ? "See the programme" : "Plan your visit"}</Link>
+  </p>;
 }
 
 export function Header() {
@@ -22,21 +36,21 @@ export function Header() {
 
   return <>
     <a className="skipLink" href="#main-content">Skip to main content</a>
-    <header className="siteHeader">
+    <Announcement />
+    <header className="siteHeader"><div className="wrap">
       <Brand />
       <button type="button" className="menuButton" onClick={() => setOpen(!open)} aria-expanded={open} aria-controls="primary-navigation">{open ? "Close" : "Menu"}</button>
       <nav id="primary-navigation" className={open ? "open" : ""} aria-label="Primary navigation">
         {nav.map(([href, label]) => <Link key={href} href={href} aria-current={pathname === href ? "page" : undefined}>{label}</Link>)}
-        <a href="https://www.youtube.com/@GloryTabernacleParish/live" target="_blank" rel="noreferrer">Watch live</a>
-        <Link className="btn btnNavy" href="/prayer-request" aria-current={pathname === "/prayer-request" ? "page" : undefined}>Prayer request</Link>
+        <Link className="btn btnGhost" href="/prayer-request" aria-current={pathname === "/prayer-request" ? "page" : undefined}>Prayer request</Link>
+        <a className="btn btnRed" href={liveUrl} target="_blank" rel="noreferrer"><i className="liveDot" aria-hidden="true" />Watch live</a>
       </nav>
-    </header>
+    </div></header>
   </>;
 }
 
 export function Footer() {
   return <footer className="siteFooter">
-    <div className="weave" aria-hidden="true" />
     <div className="footerGrid wrap">
       <div className="footerIntro">
         <Brand />
@@ -67,11 +81,11 @@ function FooterGroup({ title, children }: { title: string; children: React.React
   return <div className="footerGroup"><h2>{title}</h2>{children}</div>;
 }
 
-/** Page opener. Every page has its own thread colour, taken from the church logo. */
-export function PageHero({ title, text, tone, photo, position }: { title: string; text: string; tone: "navy" | "red" | "green" | "gold" | "sky"; photo?: string; position?: string }) {
-  return <section className={`pageHero tone-${tone}${photo ? "" : " pageHeroPlain"}`}>
-    <div className="pageHeroCopy"><h1>{title}</h1><p>{text}</p></div>
-    {photo && <img src={photo} alt="" style={{ objectPosition: position }} />}
+/** Page opener: a navy-tinted photo with the page title. */
+export function PageHero({ title, text, photo, position }: { title: string; text: string; photo: string; position?: string }) {
+  return <section className="pageHero">
+    <img src={photo} alt="" style={{ objectPosition: position }} />
+    <div className="wrap"><h1>{title}</h1><p>{text}</p></div>
   </section>;
 }
 
@@ -80,16 +94,12 @@ export function Shell({ children }: { children: React.ReactNode }) {
 }
 
 export function InnerCta({ title = "There is a place for you here.", text = "Join us this Sunday at 11:00 AM in Eindhoven." }: { title?: string; text?: string }) {
-  return <section className="closing tone-gold">
+  return <section className="closing">
     <div className="wrap closingGrid">
-      <h2>{title}</h2>
-      <div>
-        <p>{text}</p>
-        <p>Wijkcentrum de Mortel, Savoiepad 14, 5627 DX Eindhoven</p>
-        <div className="actions">
-          <a className="btn btnNavy" href={map} target="_blank" rel="noreferrer">Get directions</a>
-          <Link className="btn btnLine" href="/contact">Contact us</Link>
-        </div>
+      <div><h2>{title}</h2><p>{text}</p></div>
+      <div className="actions">
+        <a className="btn btnRed" href={map} target="_blank" rel="noreferrer">Get directions<Icon name="arrow" /></a>
+        <Link className="btn btnGhost" href="/contact">Contact us<Icon name="arrow" /></Link>
       </div>
     </div>
   </section>;

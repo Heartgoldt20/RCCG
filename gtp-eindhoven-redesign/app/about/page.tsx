@@ -12,10 +12,10 @@ const values = [
 
 export default function About() {
   return <Shell>
-    <PageHero tone="navy" photo="/archive-women.webp" position="50% 25%" title="One family. Many nations." text="A Christ-centred church in Eindhoven where people connect, belong, learn and grow." />
+    <PageHero photo="/archive-women.webp" position="50% 28%" title="One family. Many nations." text="A Christ-centred church in Eindhoven where people connect, belong, learn and grow." />
 
     <section className="section wrap split">
-      <h2>A church family with room for you.</h2>
+      <div><p className="eyebrow">Who we are</p><h2>A church family with room for you.</h2></div>
       <div className="prose">
         <p className="lead">Glory Tabernacle Parish is a multicultural parish of the Redeemed Christian Church of God in Eindhoven.</p>
         <p>Different backgrounds. Different generations. One faith in Jesus Christ.</p>
@@ -23,26 +23,27 @@ export default function About() {
       </div>
     </section>
 
-    <section className="purpose">
-      <div className="tone-red"><h2>Our mission</h2><p>To raise lives that fulfil God’s will and purpose on earth, while keeping heaven as our ultimate goal.</p></div>
-      <div className="tone-green"><h2>Our vision</h2><p>To pursue peace and holiness, inspired by Hebrews 12:14.</p></div>
-    </section>
+    <section className="purposeSection"><div className="wrap purpose">
+      <div><h2>Our mission</h2><p>To raise lives that fulfil God’s will and purpose on earth, while keeping heaven as our ultimate goal.</p></div>
+      <div><h2>Our vision</h2><p>To pursue peace and holiness, inspired by Hebrews 12:14.</p></div>
+    </div></section>
 
     <section className="section wrap split">
       <h2>What shapes us</h2>
-      <dl className="facts factsLarge">{values.map(item => <div key={item.title}><dt>{item.title}</dt><dd>{item.text}</dd></div>)}</dl>
+      <dl className="facts">{values.map(item => <div key={item.title}><dt>{item.title}</dt><dd>{item.text}</dd></div>)}</dl>
     </section>
 
-    <section className="pastors tone-navy">
+    <section className="section pastorSection"><div className="wrap pastors">
       <div className="pastorPhotos">
         <img src="/pastor-dennis.jpeg" alt="Pastor Dennis Shakka leading prayer at Glory Tabernacle Parish" loading="lazy" />
         <img src="/pastor-titilayo.jpeg" alt="Pastor Titilayo Shakka preaching at Glory Tabernacle Parish" loading="lazy" />
       </div>
       <div className="pastorCopy">
-        <h2>Our pastors, Dennis &amp; Titilayo Shakka</h2>
+        <p className="eyebrow">Our pastors</p>
+        <h2>Dennis &amp; Titilayo Shakka</h2>
         <p>They serve with a deep passion for God, His Word and His people, committed to sharing God’s unconditional love and nurturing spiritual growth in every believer.</p>
       </div>
-    </section>
+    </div></section>
     <InnerCta />
   </Shell>;
 }

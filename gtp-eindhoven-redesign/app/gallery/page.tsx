@@ -26,7 +26,7 @@ const moments=[
 
 export default function Gallery() {
   return <Shell>
-    <PageHero tone="green" photo="/archive-baptism3.webp" position="50% 60%" title="Moments from our church family." text="Worship, fellowship, learning and celebration at Glory Tabernacle Parish." />
+    <PageHero photo="/archive-baptism3.webp" position="50% 60%" title="Moments from our church family." text="Worship, fellowship, learning and celebration at Glory Tabernacle Parish." />
     <GalleryArchive moments={moments} />
     <InnerCta />
   </Shell>;
