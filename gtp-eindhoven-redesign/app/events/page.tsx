@@ -5,6 +5,9 @@ import FlyerButton from "./FlyerButton";
 
 export const metadata = pageMetadata({ path: "/events", title: "Events & services", description: "Sunday service at 11:00 in Wijkcentrum de Mortel, weekly prayer, Bible study and house fellowships in Helmond and Best, and special programmes at GTP Eindhoven." });
 
+// Rebuild this page hourly so past events drop off without a new deployment.
+export const revalidate = 3600;
+
 const sunday = weekly.filter(item => item.day === "Sunday");
 const schedule = [...sunday, daily, ...weekly.filter(item => item.day !== "Sunday")];
 
