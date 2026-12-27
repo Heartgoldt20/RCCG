@@ -4,6 +4,9 @@ import{pageMetadata}from"../seo";
 export const metadata=pageMetadata({path:"/events",title:"Events & services",description:"Sunday service at 11:00 in Wijkcentrum de Mortel, weekly prayer, Bible study and house fellowships in Helmond and Best, and special programmes at GTP Eindhoven."});
 import{InnerCta,PageHero,Shell,map}from"../components/SiteChrome";
 
+// Rebuild this page hourly so past events drop off without a new deployment.
+export const revalidate=3600;
+
 const gatherings=[
  {day:"SUN",time:"11:00",title:"Sunday Celebration",place:"Wijkcentrum de Mortel · Eindhoven",text:"Sunday School, joyful worship, testimonies, prayer and the Word for every generation.",action:"Get directions",href:map},
  {day:"DAILY",time:"05:30",title:"Morning Prayers",place:"Online · WhatsApp · 05:30–06:00",text:"Start every day in prayer together with the church family.",action:"Ask to join",href:"/contact"},
